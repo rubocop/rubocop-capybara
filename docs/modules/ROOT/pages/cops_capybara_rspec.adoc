@@ -317,6 +317,9 @@ expect(page).to match_style(display: 'block')
 
 Enforces use of `have_no_*` or `not_to` for negated expectations.
 
+With either style, double negations like `not_to have_no_css` are
+replaced with the positive form `to have_css`.
+
 [#examples-capybararspecnegationmatcher]
 === Examples
 
@@ -332,6 +335,12 @@ expect(page).not_to have_css('a')
 # good
 expect(page).to have_no_selector 'a'
 expect(page).to have_no_css('a')
+
+# bad
+expect(page).not_to have_no_css('a')
+
+# good
+expect(page).to have_css('a')
 ----
 
 [#enforcedstyle_-not_to-capybararspecnegationmatcher]
@@ -346,6 +355,12 @@ expect(page).to have_no_css('a')
 # good
 expect(page).not_to have_selector 'a'
 expect(page).not_to have_css('a')
+
+# bad
+expect(page).not_to have_no_css('a')
+
+# good
+expect(page).to have_css('a')
 ----
 
 [#configurable-attributes-capybararspecnegationmatcher]

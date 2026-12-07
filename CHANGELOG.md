@@ -3,6 +3,7 @@
 ## Edge (Unreleased)
 
 - Fix exponential regexp backtracking in `Capybara/SpecificActions` and `Capybara/SpecificFinders` on Ruby < 3.2. ([@bquorning])
+- Make `Capybara/RSpec/NegationMatcher` correct double negations like `not_to have_no_css` to `to have_css`. ([@Asimmirzac])
 
 ## 3.1.0 (2026-10-16)
 
@@ -156,6 +157,7 @@
 <!-- Contributors (alphabetically) -->
 
 [@aried3r]: https://github.com/aried3r
+[@asimmirzac]: https://github.com/Asimmirzac
 [@bquorning]: https://github.com/bquorning
 [@darhazer]: https://github.com/Darhazer
 [@earlopain]: https://github.com/earlopain
