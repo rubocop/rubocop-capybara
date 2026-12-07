@@ -6,6 +6,9 @@ module RuboCop
       module RSpec
         # Enforces use of `have_no_*` or `not_to` for negated expectations.
         #
+        # With either style, double negations like `not_to have_no_css` are
+        # replaced with the positive form `to have_css`.
+        #
         # @example EnforcedStyle: have_no (default)
         #   # bad
         #   expect(page).not_to have_selector 'a'
@@ -15,6 +18,12 @@ module RuboCop
         #   expect(page).to have_no_selector 'a'
         #   expect(page).to have_no_css('a')
         #
+        #   # bad
+        #   expect(page).not_to have_no_css('a')
+        #
+        #   # good
+        #   expect(page).to have_css('a')
+        #
         # @example EnforcedStyle: not_to
         #   # bad
         #   expect(page).to have_no_selector 'a'
@@ -23,6 +32,12 @@ module RuboCop
         #   # good
         #   expect(page).not_to have_selector 'a'
         #   expect(page).not_to have_css('a')
+        #
+        #   # bad
+        #   expect(page).not_to have_no_css('a')
+        #
+        #   # good
+        #   expect(page).to have_css('a')
         #
         class NegationMatcher < RuboCop::Cop::Base
           extend AutoCorrector
@@ -44,34 +59,40 @@ module RuboCop
               (send nil? %NEGATIVE_MATCHERS ...))
           PATTERN
 
-          def on_send(node)
-            return unless offense?(node)
+          # @!method double_negation?(node)
+          def_node_matcher :double_negation?, <<~PATTERN
+            (send ... {:not_to :to_not}
+              (send nil? %NEGATIVE_MATCHERS ...))
+          PATTERN
 
-            matcher = node.method_name.to_s
-            add_offense(offense_range(node),
-                        message: message(matcher)) do |corrector|
-              corrector.replace(node.parent.loc.selector, replaced_runner)
-              corrector.replace(node.loc.selector,
-                                replaced_matcher(matcher))
+          def on_send(node)
+            return unless node.arguments?
+
+            if double_negation?(node.parent)
+              register_offense(node, 'to', positive_matcher(node.method_name))
+            elsif offense?(node)
+              register_offense(node, replaced_runner,
+                               replaced_matcher(node.method_name.to_s))
             end
           end
 
           private
 
           def offense?(node)
-            node.arguments? &&
-              ((style == :have_no && not_to?(node.parent)) ||
-              (style == :not_to && have_no?(node.parent)))
+            (style == :have_no && not_to?(node.parent)) ||
+              (style == :not_to && have_no?(node.parent))
+          end
+
+          def register_offense(node, runner, matcher)
+            message = format(MSG, runner: runner, matcher: matcher)
+            add_offense(offense_range(node), message: message) do |corrector|
+              corrector.replace(node.parent.loc.selector, runner)
+              corrector.replace(node.loc.selector, matcher)
+            end
           end
 
           def offense_range(node)
             node.parent.loc.selector.with(end_pos: node.loc.selector.end_pos)
-          end
-
-          def message(matcher)
-            format(MSG,
-                   runner: replaced_runner,
-                   matcher: replaced_matcher(matcher))
           end
 
           def replaced_runner
@@ -81,6 +102,10 @@ module RuboCop
             when :not_to
               'not_to'
             end
+          end
+
+          def positive_matcher(matcher)
+            matcher.to_s.sub('have_no_', 'have_')
           end
 
           def replaced_matcher(matcher)
