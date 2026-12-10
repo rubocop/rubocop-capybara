@@ -13,12 +13,15 @@ RSpec.describe 'cop lazy loading' do
     end
   end
 
-  it 'registers every cop file in both departments exactly once' do
+  it 'registers every cop file in all departments exactly once' do
     cop_root = File.expand_path('../../lib/rubocop/cop', __dir__)
-    files = Dir[File.join(cop_root, 'capybara', '{,rspec/}*.rb')].sort
-    files -= [File.join(cop_root, 'capybara', 'rspec.rb')]
+    files = Dir[File.join(cop_root, 'capybara', '{,minitest/,rspec/}*.rb')].sort
+    files -= %w[minitest.rb rspec.rb].map do |file|
+      File.join(cop_root, 'capybara', file)
+    end
 
-    registered = %w[Capybara Capybara/RSpec].flat_map do |department|
+    departments = %w[Capybara Capybara/Minitest Capybara/RSpec]
+    registered = departments.flat_map do |department|
       cops = RuboCop::Cop::Registry.global.cops_for_department(department.to_sym)
       cops.map { |cop| Object.const_source_location(cop.name).first }
     end
@@ -30,7 +33,7 @@ RSpec.describe 'cop lazy loading' do
     output = run_script(<<~RUBY)
       require 'rubocop-capybara'
 
-      loaded = $LOADED_FEATURES.grep(%r{/rubocop/cop/capybara/(?!mixin/)(?!rspec\\.rb)})
+      loaded = $LOADED_FEATURES.grep(%r{/rubocop/cop/capybara/(?!mixin/)(?!(?:minitest|rspec)\\.rb)})
 
       puts "loaded_cop_files=\#{loaded.size}"
     RUBY

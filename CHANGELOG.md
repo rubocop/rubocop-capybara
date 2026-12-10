@@ -2,6 +2,7 @@
 
 ## Edge (Unreleased)
 
+- Add new `Capybara/Minitest/TitleAssertion` cop. ([@robin11030o])
 - Fix exponential regexp backtracking in `Capybara/SpecificActions` and `Capybara/SpecificFinders` on Ruby < 3.2. ([@bquorning])
 
 ## 3.1.0 (2026-10-16)
@@ -164,6 +165,7 @@
 [@onumis]: https://github.com/onumis
 [@oskarsezerins]: https://github.com/OskarsEzerins
 [@pirj]: https://github.com/pirj
+[@robin11030o]: https://github.com/robin11030o
 [@rspeicher]: https://github.com/rspeicher
 [@timrogers]: https://github.com/timrogers
 [@twalpole]: https://github.com/twalpole

@@ -103,6 +103,17 @@ Capybara/VisibilityOption:
   VersionAdded: '3.1'
   Reference: https://www.rubydoc.info/gems/rubocop-capybara/RuboCop/Cop/Capybara/VisibilityOption
 
+Capybara/Minitest:
+  Enabled: true
+  Include: *1
+
+Capybara/Minitest/TitleAssertion:
+  Description: Checks for Minitest assertions on `page.title`.
+  Enabled: pending
+  SafeAutoCorrect: false
+  VersionAdded: "<<next>>"
+  Reference: https://www.rubydoc.info/gems/rubocop-capybara/RuboCop/Cop/Capybara/Minitest/TitleAssertion
+
 Capybara/RSpec:
   Enabled: true
   Include: *1

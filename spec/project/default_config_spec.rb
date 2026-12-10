@@ -8,6 +8,7 @@ RSpec.describe 'config/default.yml' do
   let(:namespaces) do
     {
       'capybara' => 'Capybara',
+      'minitest' => 'Capybara/Minitest',
       'rspec'    => 'Capybara/RSpec'
     }
   end
