@@ -42,6 +42,12 @@ module RuboCop
 
       # Checks if there is a more specific finder offered by Capybara.
       #
+      # @safety
+      #   This cop's autocorrection is unsafe because `find_field` does not
+      #   match disabled fields by default, while a CSS selector such as
+      #   `find('input[name="token"]')` matches them. After autocorrection,
+      #   a query for a disabled field raises `Capybara::ElementNotFound`.
+      #
       # @example
       #   # bad
       #   find('#some-id')
