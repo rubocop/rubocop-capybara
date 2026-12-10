@@ -3,6 +3,7 @@
 ## Edge (Unreleased)
 
 - Fix exponential regexp backtracking in `Capybara/SpecificActions` and `Capybara/SpecificFinders` on Ruby < 3.2. ([@bquorning])
+- Mark `Capybara/SpecificFinders` autocorrection as unsafe, since `find_field` does not match disabled fields by default. ([@minilan677-netizen])
 
 ## 3.1.0 (2026-10-16)
 
@@ -160,6 +161,7 @@
 [@darhazer]: https://github.com/Darhazer
 [@earlopain]: https://github.com/earlopain
 [@koic]: https://github.com/koic
+[@minilan677-netizen]: https://github.com/minilan677-netizen
 [@nzlaura]: https://github.com/nzlaura
 [@onumis]: https://github.com/onumis
 [@oskarsezerins]: https://github.com/OskarsEzerins

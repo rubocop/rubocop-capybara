@@ -86,8 +86,9 @@ Capybara/SpecificActions:
 Capybara/SpecificFinders:
   Description: Checks if there is a more specific finder offered by Capybara.
   Enabled: true
+  SafeAutoCorrect: false
   VersionAdded: '2.13'
-  VersionChanged: '3.0'
+  VersionChanged: "<<next>>"
   Reference: https://www.rubydoc.info/gems/rubocop-capybara/RuboCop/Cop/Capybara/SpecificFinders
 
 Capybara/UnorderedWindowAccess:
