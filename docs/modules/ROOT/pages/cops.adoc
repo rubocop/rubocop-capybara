@@ -9,6 +9,7 @@
 * xref:cops_capybara.adoc#capybarachainedfind[Capybara/ChainedFind]
 * xref:cops_capybara.adoc#capybarafindallfirst[Capybara/FindAllFirst]
 * xref:cops_capybara.adoc#capybaraignoredqueryoption[Capybara/IgnoredQueryOption]
+* xref:cops_capybara.adoc#capybarainvalidblockusage[Capybara/InvalidBlockUsage]
 * xref:cops_capybara.adoc#capybaramodalmethodwithoutblock[Capybara/ModalMethodWithoutBlock]
 * xref:cops_capybara.adoc#capybaranativeattribute[Capybara/NativeAttribute]
 * xref:cops_capybara.adoc#capybararedundantwithinfind[Capybara/RedundantWithinFind]

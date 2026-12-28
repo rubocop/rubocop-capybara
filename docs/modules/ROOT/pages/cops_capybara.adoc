@@ -318,6 +318,44 @@ find('.item', text: /foo/, exact_text: true)
 
 * https://www.rubydoc.info/gems/rubocop-capybara/RuboCop/Cop/Capybara/IgnoredQueryOption
 
+[#capybarainvalidblockusage]
+== Capybara/InvalidBlockUsage
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Pending
+| Yes
+| No
+| <<next>>
+| -
+|===
+
+Checks for missing or conflicting blocks in Capybara calls.
+
+[#examples-capybarainvalidblockusage]
+=== Examples
+
+[source,ruby]
+----
+# bad
+Capybara.using_session(:admin)
+window_opened_by
+switch_to_window(current_window) { page.title == 'Popup' }
+attach_file('Avatar', image_path) { click_button 'Upload' }
+
+# good
+Capybara.using_session(:admin) { visit '/admin' }
+window_opened_by { click_link 'Open' }
+switch_to_window { page.title == 'Popup' }
+attach_file(image_path) { click_button 'Upload' }
+----
+
+[#references-capybarainvalidblockusage]
+=== References
+
+* https://www.rubydoc.info/gems/rubocop-capybara/RuboCop/Cop/Capybara/InvalidBlockUsage
+
 [#capybaramodalmethodwithoutblock]
 == Capybara/ModalMethodWithoutBlock
 
