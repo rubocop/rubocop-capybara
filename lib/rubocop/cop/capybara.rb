@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require_relative 'capybara/minitest'
 require_relative 'capybara/rspec'
 
 module RuboCop
