@@ -103,6 +103,17 @@ Capybara/VisibilityOption:
   VersionAdded: '3.1'
   Reference: https://www.rubydoc.info/gems/rubocop-capybara/RuboCop/Cop/Capybara/VisibilityOption
 
+Capybara/Minitest:
+  Enabled: true
+  Include: *1
+
+Capybara/Minitest/CurrentPathAssertion:
+  Description: Checks for Minitest assertions on Capybara's `current_path`.
+  Enabled: pending
+  SafeAutoCorrect: false
+  VersionAdded: "<<next>>"
+  Reference: https://www.rubydoc.info/gems/rubocop-capybara/RuboCop/Cop/Capybara/Minitest/CurrentPathAssertion
+
 Capybara/RSpec:
   Enabled: true
   Include: *1
