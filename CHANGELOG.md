@@ -166,7 +166,7 @@
 [@oskarsezerins]: https://github.com/OskarsEzerins
 [@pirj]: https://github.com/pirj
 [@rspeicher]: https://github.com/rspeicher
-[@Salman464]: https://github.com/Salman464
+[@salman464]: https://github.com/Salman464
 [@timrogers]: https://github.com/timrogers
 [@twalpole]: https://github.com/twalpole
 [@ydah]: https://github.com/ydah
